@@ -135,7 +135,7 @@ export default function CreatePage() {
         data: { id: string };
         error?: string;
       } = await res.json();
-
+      console.log(res);
       if (!res.ok) {
         throw new Error(data.error || "Gagal generate");
       }

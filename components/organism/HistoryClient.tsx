@@ -49,7 +49,7 @@ export function HistoryClient({ initialData }: { initialData: PagesResponse }) {
 
     router.push(`/dashboard`, { scroll: false });
   };
-  const { data: items, current_page, last_page, total } = data;
+  const { data: items = [], current_page, last_page, total } = data;
   const pageRange = buildPageRange(current_page, last_page);
 
   return (

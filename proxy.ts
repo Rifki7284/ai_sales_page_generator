@@ -5,9 +5,11 @@ export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const sessionCookie = req.cookies.get("auth_token");
   const isAuthPage =
-    pathname.startsWith("/login") || pathname.startsWith("/sign-in");
+    pathname.startsWith("/login") || pathname.startsWith("/register");
   const isProtectedRoute =
-    pathname.startsWith("/preview") || pathname.startsWith("/pages");
+    pathname.startsWith("/preview") ||
+    pathname.startsWith("/builder") ||
+    pathname.startsWith("/dashboard");
 
   if (!sessionCookie && isProtectedRoute) {
     return NextResponse.redirect(new URL("/login", req.url));
@@ -39,5 +41,11 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/login", "/home/:path*", "/preview/:path*", "/pages/:path*"],
+  matcher: [
+    "/login",
+    "/dashboard/:path*",
+    "/preview/:path*",
+    "/builder/:path*",
+    "/register",
+  ],
 };
